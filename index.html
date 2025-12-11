@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pavitra Adur | Data Structures Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- MODERN DARK CYBERPUNK THEME --- */
+        :root {
+            --bg-deep: #000000; /* Pure Black Background */
+            --surface: #0a0a0a; /* Near-black surface */
+            --surface-highlight: #171717; /* Darker accent */
+            --accent-primary: #06b6d4; /* Sharp Cyan Accent */
+            --accent-glow: rgba(6, 182, 212, 0.4);
+            --text-main: #ffffff; /* Pure White Text */
+            --text-muted: #a3a3a3; /* Medium Gray for context */
+            --border: rgba(255, 255, 255, 0.1); /* Subtle white border */
+            --code-bg: #101010;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: "Outfit", sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+            /* Minimalist Background Pattern */
+            background-image: radial-gradient(circle at 50% 10%, rgba(6, 182, 212, 0.05) 0%, transparent 50%);
+            transition: background-color 0.5s;
+        }
+
+        .container { 
+            max-width: 1100px; 
+            margin: 0 auto; 
+            padding: 2rem; 
+            position: relative;
+            z-index: 2;
+        }
+
+        .mono { font-family: "JetBrains Mono", monospace; }
+
+        .nav-bar { 
+            padding: 2rem 0 4rem; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+
+        .path-display {
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            background: var(--surface-highlight);
+            padding: 8px 12px;
+            border-radius: 4px;
+            border: 1px solid var(--accent-primary);
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+        }
+
+        .back-btn {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            opacity: 0.7;
+        }
+        .back-btn:hover { opacity: 1; color: var(--accent-primary); transform: translateX(-5px); }
+        .back-btn::before { content: "←"; }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .id-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5), 0 0 20px var(--accent-glow);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        .id-card:hover { transform: translateY(-3px); border-color: var(--accent-primary); }
+
+        .id-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: var(--accent-primary);
+            box-shadow: 0 0 15px var(--accent-primary);
+            animation: move-border 4s infinite linear;
+        }
+        @keyframes move-border {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .avatar-box {
+            width: 100px;
+            height: 100px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--bg-deep);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 25px var(--accent-glow);
+            border: 4px solid var(--text-main);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #34d399; /* Green for deployed */
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+            box-shadow: 0 0 10px #34d399;
+        }
+
+        .bio-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .role-label {
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+            color: var(--text-main);
+            /* Modern Scanline Effect */
+            text-shadow: 
+                0 1px 0 #000, 
+                0 2px 0 #000, 
+                0 3px 0 #000,
+                0 4px 0 var(--accent-primary),
+                0 5px 0 var(--accent-primary),
+                0 6px 0 var(--accent-primary),
+                0 7px 0 #000, 
+                0 8px 0 #000;
+            transition: text-shadow 0.3s;
+        }
+        h1:hover {
+            text-shadow: 
+                0 1px 0 #000, 
+                0 2px 0 #000, 
+                0 3px 0 #000,
+                0 4px 0 var(--accent-primary),
+                0 5px 0 var(--accent-primary),
+                0 6px 0 var(--accent-primary),
+                0 7px 0 #000, 
+                0 8px 0 #000,
+                0 0 30px var(--accent-glow);
+        }
+
+        .bio-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+            max-width: 700px;
+            border-left: 2px solid var(--accent-primary);
+            padding-left: 1rem;
+            font-style: italic;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 3rem;
+            margin-top: 4rem;
+        }
+        .header-line { flex: 1; height: 1px; background: var(--border); }
+
+        .systems-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem; /* Reduced gap for a tighter look */
+        }
+
+        /* Base styles for the System Module */
+        .system-module {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px; /* Sharper corners */
+            padding: 0 2rem 2rem 2rem; 
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .system-module:hover {
+            border-color: var(--accent-primary);
+            box-shadow: 0 5px 20px var(--accent-glow);
+        }
+        
+        /* Module Header for interaction */
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 0; 
+            border-bottom: 1px solid var(--border);
+            cursor: pointer; 
+            transition: border-bottom 0.3s ease;
+            position: relative;
+        }
+        
+        /* Collapse Indicator (Arrow) */
+        .module-header::after {
+            content: '+'; /* Simple plus/minus indicator */
+            font-size: 2rem;
+            font-weight: 300;
+            color: var(--accent-primary);
+            transition: transform 0.3s ease;
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%) rotate(0deg);
+        }
+        
+        .system-module.collapsed .module-header {
+            border-bottom: none; 
+        }
+        
+        .system-module:not(.collapsed) .module-header::after {
+            content: '–'; /* Minus sign when open */
+        }
+
+        .module-title h3 {
+            font-size: 1.8rem;
+            color: var(--text-main);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .status-pill {
+            font-size: 0.75rem;
+            padding: 6px 14px;
+            border-radius: 4px;
+            background: rgba(6, 182, 212, 0.1); 
+            color: var(--accent-primary);
+            border: 1px solid rgba(6, 182, 212, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            box-shadow: 0 0 5px var(--accent-glow);
+        }
+        .status-pill:hover { background: rgba(6, 182, 212, 0.2); }
+
+        /* Container for Sub-Problems */
+        .sub-problem-container {
+            max-height: 3000px;
+            overflow: hidden;
+            transition: max-height 0.6s ease-in-out;
+            padding-bottom: 1rem;
+        }
+        
+        .system-module.collapsed .sub-problem-container {
+            max-height: 0;
+            padding-bottom: 0;
+        }
+
+
+        .sub-problem {
+            margin-top: 2rem; 
+            margin-bottom: 3rem;
+        }
+
+        .problem-title {
+            font-size: 1.2rem;
+            color: var(--accent-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        .problem-title::before {
+            content: '→';
+            color: var(--text-main);
+            font-family: "Outfit";
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .problem-desc {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .solution-tag {
+            display: inline-block;
+            background: rgba(168, 85, 247, 0.1); /* Purple for solution */
+            color: #c084fc;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(168, 85, 247, 0.4);
+        }
+        
+        .sdg-tag {
+            display: inline-block;
+            background: rgba(251, 191, 36, 0.1); 
+            color: #fcd34d; 
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-top: 5px;
+            border: 1px solid rgba(251, 191, 36, 0.4);
+        }
+
+
+        .terminal-block {
+            background: var(--code-bg);
+            border-radius: 6px;
+            border: 1px solid var(--surface-highlight);
+            overflow: hidden;
+            margin: 1rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        }
+
+        .terminal-header {
+            background: var(--surface-highlight);
+            padding: 8px 15px;
+            display: flex;
+            gap: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+        .red { background: #f87171; }
+        .yellow { background: #facc15; }
+        .green { background: #4ade80; }
+
+        .terminal-code {
+            padding: 1.2rem;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            line-height: 1.6;
+            overflow-x: auto;
+            white-space: pre;
+        }
+        
+        .keyword { color: #60a5fa; } /* Blue */
+        .function { color: #facc15; } /* Yellow */
+        .comment { color: #52525b; font-style: italic; } /* Muted dark gray */
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+        
+        .tech-tag {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: var(--surface-highlight);
+            padding: 6px 12px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+
+        .tech-tag:hover {
+            background: rgba(6, 182, 212, 0.2);
+            color: var(--accent-primary);
+            border-color: var(--accent-primary);
+        }
+
+        @media(max-width: 800px) {
+            .profile-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .id-card { flex-direction: row; text-align: left; gap: 20px; padding: 1.5rem; }
+            .avatar-box { width: 70px; height: 70px; margin-bottom: 0; font-size: 1.5rem; }
+            h1 { font-size: 3rem; }
+            .bio-text { padding-left: 0; border-left: none; border-top: 2px solid var(--accent-primary); padding-top: 1rem; }
+            .module-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .module-header::after { top: 35px; }
+            .system-module.collapsed .module-header::after { top: 35px; }
+        }
+    </style>
+    <script>
+        // Simple JavaScript to toggle the collapse state
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.module-header').forEach(header => {
+                header.addEventListener('click', () => {
+                    const module = header.closest('.system-module');
+                    module.classList.toggle('collapsed');
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+
+    <div class="container">
+        <nav class="nav-bar">
+            <a href="index.html" class="back-btn mono">SYSTEM GRID</a>
+            <div class="path-display mono">root/users/pavitra_adur/ACTIVE_MODULES</div>
+        </nav>
+
+        <section class="profile-grid">
+            <div class="id-card">
+                <div class="avatar-box">PA</div>
+                <div>
+                    <div class="mono" style="font-size: 0.8rem; color: #fff; margin-bottom: 5px;">USER ID: #9117</div>
+                    <div class="mono" style="font-size: 0.7rem; color: var(--text-main);"> <span class="status-dot"></span>ACTIVE SESSION</div>
+                </div>
+            </div>
+
+            <div class="bio-box">
+                <div class="role-label mono">DATA STRUCTURES ENGINEER</div>
+                <h1>Pavitra Adur</h1>
+                <p class="bio-text">
+                    I translate complex operational requirements from city divisions into efficient, scalable data structures and algorithms, powering critical municipal dashboards and real-time systems.
+                </p>
+            </div>
+        </section>
+        
+        <div class="section-header">
+            <h2 class="mono" style="color: var(--accent-primary); font-size: 1.4rem;">CRITICAL_INFRASTRUCTURE_MODULES</h2>
+            <div class="header-line"></div>
+        </div>
+
+        <div class="systems-wrapper">
+
+            <div class="system-module collapsed">
+                <div class="module-header">
+                    <div class="module-title">
+                        <span style="font-size: 2rem; display:block; margin-bottom:5px;">🏫</span>
+                        <h3 class="mono">City School System</h3>
+                    </div>
+                    <span class="status-pill mono">RESOURCE ALLOCATION</span>
+                </div>
+
+                <div class="sub-problem-container">
+                    <div class="sub-problem">
+                        <h4 class="problem-title mono">Student-Teacher Pairing (Class Allocation)</h4>
+                        <p class="problem-desc">
+                            <strong style="color: #ffffff;">Challenge:</strong> Assigning the optimal set of teachers to classes based on qualifications, subject expertise, and availability constraints.
+                        </p>
+                        <div class="solution-tag mono">SOL: Bipartite Matching (Max Flow)</div>
+                        <p class="problem-desc">
+                            Modeled as a **Bipartite Graph** (Teachers on one side, Classes on the other). The algorithm uses **Maximum Bipartite Matching** (Ford-Fulkerson/Edmonds-Karp) to find the largest possible assignment set, maximizing efficiency.
+                        </p>
+                        <div class="sdg-tag mono">SDG 4: Quality Education</div>
+
+                        <div class="terminal-block">
+                            <div class="terminal-header">
+                                <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+                                <span style="font-size:0.7rem; color: #52525b; margin-left: 10px;">matching_edmondskarp.cpp</span>
+                            </div>
+                            <div class="terminal-code">
+<span class="keyword">int</span> <span class="function">bfs</span>(vector&lt;vector&lt;<span class="keyword">int</span>&gt;&gt;&amp; rGraph, <span class="keyword">int</span> s, <span class="keyword">int</span> t, vector&lt;<span class="keyword">int</span>&gt;&amp; parent) {
+    <span class="comment">// Standard BFS to find an augmenting path in residual graph</span>
+    <span class="keyword">int</span> V = rGraph.<span class="function">size</span>();
+    vector&lt;<span class="keyword">bool</span>&gt; visited(V, <span class="keyword">false</span>);
+    queue&lt;<span class="keyword">int</span>&gt; q;
+    q.<span class="function">push</span>(s); visited[s] = <span class="keyword">true</span>; parent[s] = -1;
+    <span class="comment">// ... logic to find path from source (s) to sink (t) ...</span>
+    <span class="keyword">return</span> (visited[t]); <span class="comment">// Returns true if path to sink is found</span>
+}</div>
+                        </div>
+                        <div class="tag-container mono">
+                            <span class="tech-tag">Graph Theory</span>
+                            <span class="tech-tag">Max Flow</span>
+                            <span class="tech-tag">Bipartite Matching</span>
+                        </div>
+                    </div>
+
+                    <div class="sub-problem">
+                        <h4 class="problem-title mono">School Bus Route Planning</h4>
+                        <p class="problem-desc">
+                            <strong style="color: #ffffff;">Challenge:</strong> Minimizing the total distance traveled by school buses while ensuring all student stops are covered efficiently.
+                        </p>
+                        <div class="solution-tag mono">SOL: Travelling Salesman Problem (TSP Heuristic)</div>
+                        <p class="problem-desc">
+                            A **Nearest Neighbor** heuristic (or similar approximation algorithm) is used to quickly generate a near-optimal route sequence for each bus, addressing the NP-Hard nature of the exact **TSP**.
+                        </p>
+                        <div class="sdg-tag mono">SDG 11: Sustainable Transport</div>
+                        <div class="tag-container mono">
+                            <span class="tech-tag">TSP Approximation</span>
+                            <span class="tech-tag">Heuristic Algorithms</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="system-module collapsed">
+                <div class="module-header">
+                    <div class="module-title">
+                        <span style="font-size: 2rem; display:block; margin-bottom:5px;">🏥</span>
+                        <h3 class="mono">Hospital Patient Management</h3>
+                    </div>
+                    <span class="status-pill mono">EMERGENCY PRIORITY</span>
+                </div>
+
+                <div class="sub-problem-container">
+                    <div class="sub-problem">
+                        <h4 class="problem-title mono">Emergency Room Triage System</h4>
+                        <p class="problem-desc">
+                            <strong style="color: #ffffff;">Challenge:</strong> Automatically sorting incoming emergency patients based on severity (triage) to ensure critical cases receive immediate attention.
+                        </p>
+                        <div class="solution-tag mono">SOL: Priority Queue (Max-Heap)</div>
+                        <p class="problem-desc">
+                            A **Max-Heap** is utilized, where priority scores are based on the patient's condition. The Max-Heap property guarantees the **most critical patient** is always extracted first, automating the triage process.
+                        </p>
+                        <div class="sdg-tag mono">SDG 3: Good Health & Well-being</div>
+
+                        <div class="terminal-block">
+                            <div class="terminal-header">
+                                <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+                                <span style="font-size:0.7rem; color: #52525b; margin-left: 10px;">triage_maxheap.cpp</span>
+                            </div>
+                            <div class="terminal-code">
+<span class="keyword">void</span> <span class="function">triagePatient</span>(<span class="keyword">int</span> severity, <span class="keyword">string</span> patientID) {
+    <span class="comment">// Max-Heap (default C++ priority_queue) sorts by largest severity first.</span>
+    priority_queue&lt;pair&lt;<span class="keyword">int</span>,<span class="keyword">string</span>&gt;&gt; pq_triage;
+
+    pq_triage.<span class="function">push</span>({5, <span class="string">"Trauma Case 45A"</span>});
+    <span class="comment">// The .top() operation always retrieves the highest priority patient.</span>
+}</div>
+                        </div>
+                        <div class="tag-container mono">
+                            <span class="tech-tag">Max-Heap Structure</span>
+                            <span class="tech-tag">Priority Queue</span>
+                        </div>
+                    </div>
+
+                    <div class="sub-problem">
+                        <h4 class="problem-title mono">Medical Inventory Search</h4>
+                        <p class="problem-desc">
+                            <strong style="color: #ffffff;">Challenge:</strong> Fast, reliable searching of thousands of drug and equipment names in the pharmacy and surgical inventory.
+                        </p>
+                        <div class="solution-tag mono">SOL: Hash Table (Unordered Map)</div>
+                        <p class="problem-desc">
+                            Using a **Hash Table** guarantees **$O(1)$** (average time) search and retrieval for inventory items. This is crucial for rapid response during emergencies and efficient restocking.
+                        </p>
+                        <div class="sdg-tag mono">SDG 9: Innovation & Infrastructure</div>
+                        <div class="tag-container mono">
+                            <span class="tech-tag">Hash Map</span>
+                            <span class="tech-tag">O(1) Lookup</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="system-module collapsed">
+                <div class="module-header">
+                    <div class="module-title">
+                        <span style="font-size: 2rem; display:block; margin-bottom:5px;">🔥</span>
+                        <h3 class="mono">Fire Station Response</h3>
+                    </div>
+                    <span class="status-pill mono">CRITICAL DISPATCH</span>
+                </div>
+
+                <div class="sub-problem-container">
+                    <div class="sub-problem">
+                        <h4 class="problem-title mono">Optimal Engine Dispatch Route</h4>
+                        <p class="problem-desc">
+                            <strong style="color: #ffffff;">Challenge:</strong> Calculating the fastest path from the nearest available fire station to the incident location, considering real-time road closures or obstacles (edge weights).
+                        </p>
+                        <div class="solution-tag mono">SOL: Dijkstra's Algorithm</div>
+                        <p class="problem-desc">
+                            Models road network as a graph. **Dijkstra's Algorithm** is applied, using travel times as edge weights, to ensure the dispatch system always finds the path that minimizes the **Time to Arrival (TTA)** for emergency vehicles.
+                        </p>
+                        <div class="sdg-tag mono">SDG 11: Safety & Resilience</div>
+
+                        <div class="terminal-block">
+                            <div class="terminal-header">
+                                <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+                                <span style="font-size:0.7rem; color: #52525b; margin-left: 10px;">shortest_path_dijkstra.cpp</span>
+                            </div>
+                            <div class="terminal-code">
+<span class="keyword">void</span> <span class="function">dijkstra</span>(<span class="keyword">int</span> src) {
+    <span class="comment">// Min-Heap: {distance, node} ensures we always pick the minimum time path</span>
+    priority_queue&lt;pair&lt;<span class="keyword">int</span>,<span class="keyword">int</span>&gt;, vector&lt;pair&lt;<span class="keyword">int</span>,<span class="keyword">int</span>&gt;&gt;, greater&lt;pair&lt;<span class="keyword">int</span>,<span class="keyword">int</span>&gt;&gt;&gt; pq;
+    pq.<span class="function">push</span>({0, src});
+    <span class="comment">// ... loop to relax edges and find shortest distance (TTA) to all junctions ...</span>
+}</div>
+                        </div>
+                        <div class="tag-container mono">
+                            <span class="tech-tag">Graph Theory</span>
+                            <span class="tech-tag">Dijkstra's Algorithm</span>
+                            <span class="tech-tag">Shortest Path</span>
+                        </div>
+                    </div>
+
+                    <div class="sub-problem">
+                        <h4 class="problem-title mono">Hydrant Coverage Assessment</h4>
+                        <p class="problem-desc">
+                            <strong style="color: #ffffff;">Challenge:</strong> Ensuring all buildings are within a specific distance (coverage radius) of a functional fire hydrant.
+                        </p>
+                        <div class="solution-tag mono">SOL: Spatial Hashing / K-D Tree</div>
+                        <p class="problem-desc">
+                            A spatial partitioning structure, like a **K-D Tree**, is used to quickly query which hydrants are closest to a given structure's coordinates. This dramatically speeds up geometric queries compared to linear searching, crucial for infrastructure planning.
+                        </p>
+                        <div class="sdg-tag mono">SDG 9: Infrastructure Planning</div>
+                        <div class="tag-container mono">
+                            <span class="tech-tag">K-D Tree</span>
+                            <span class="tech-tag">Spatial Indexing</span>
+                            <span class="tech-tag">Geometric Search</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="system-module collapsed">
+                <div class="module-header">
+                    <div class="module-title">
+                        <span style="font-size: 2rem; display:block; margin-bottom:5px;">🚨</span>
+                        <h3 class="mono">Police Station Dispatch</h3>
+                    </div>
+                    <span class="status-pill mono">INCIDENT RESPONSE</span>
+                </div>
+
+                <div class="sub-problem-container">
+                    <div class="sub-problem">
+                        <h4 class="problem-title mono">Patrol Car Zone Coverage</h4>
+                        <p class="problem-desc">
+                            <strong style="color: #ffffff;">Challenge:</strong> Determining if every critical geographical sector is reachable by at least one patrol car within a maximum number of road segments.
+                        </p>
+                        <div class="solution-tag mono">SOL: Breadth First Search (BFS)</div>
+                        <p class="problem-desc">
+                            Starting from all station/patrol locations simultaneously, a **BFS** is run on the city graph. **BFS** is ideal for finding the shortest path in terms of segments (unweighted distance), verifying full coverage and minimum path count.
+                        </p>
+                        <div class="sdg-tag mono">SDG 16: Peace & Strong Institutions</div>
+
+                        <div class="terminal-block">
+                            <div class="terminal-header">
+                                <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+                                <span style="font-size:0.7rem; color: #52525b; margin-left: 10px;">coverage_multi_bfs.cpp</span>
+                            </div>
+                            <div class="terminal-code">
+<span class="keyword">void</span> <span class="function">multiSourceBFS</span>(vector&lt;<span class="keyword">int</span>&gt;&amp; sources) {
+    <span class="keyword">int</span> V = N_JUNCTIONS;
+    vector&lt;<span class="keyword">int</span>&gt; dist(V, -1);
+    queue&lt;<span class="keyword">int</span>&gt; q;
+
+    <span class="comment">// Initialize queue with all patrol car starting points</span>
+    <span class="keyword">for</span>(<span class="keyword">int</span> s : sources) {
+        dist[s] = 0;
+        q.<span class="function">push</span>(s);
+    }
+    <span class="comment">// ... loop to explore graph and track distance in segments ...</span>
+}</div>
+                        </div>
+                        <div class="tag-container mono">
+                            <span class="tech-tag">Graph Theory</span>
+                            <span class="tech-tag">BFS Algorithm</span>
+                            <span class="tech-tag">Multi-Source Search</span>
+                        </div>
+                    </div>
+
+                    <div class="sub-problem">
+                        <h4 class="problem-title mono">Suspect/Witness Connection Analysis</h4>
+                        <p class="problem-desc">
+                            <strong style="color: #ffffff;">Challenge:</strong> Tracing the history of relationships (social, location, financial) between suspects, witnesses, and victims to map criminal connections.
+                        </p>
+                        <div class="solution-tag mono">SOL: Disjoint Set Union (DSU)</div>
+                        <p class="problem-desc">
+                            The **Disjoint Set Union (DSU)** data structure is used to dynamically group related individuals. Each group (set) represents a connected network, allowing detectives to rapidly determine if two individuals share a common association path in near **$O(1)$** time.
+                        </p>
+                        <div class="sdg-tag mono">SDG 16: Efficient Justice</div>
+                        <div class="tag-container mono">
+                            <span class="tech-tag">DSU (Union-Find)</span>
+                            <span class="tech-tag">Data Clustering</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
